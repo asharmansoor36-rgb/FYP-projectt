@@ -1,0 +1,17 @@
+// TEMPORARY DEVELOPMENT RULES - Replace in Firebase Console
+// Go to Firebase Console > Firestore Database > Rules
+// Replace the existing rules with these for testing:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read/write access on all documents to any user signed in to the application
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+// IMPORTANT: These rules allow any authenticated user to read/write any document
+// Use only for development and testing
+// Replace with the production rules from firestore-rules.txt when ready
